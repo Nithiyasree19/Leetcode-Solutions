@@ -1,24 +1,26 @@
+from collections import deque
 class Solution(object):
     def isBipartite(self, graph):
         """
         :type graph: List[List[int]]
         :rtype: bool
         """
-        color = [-1] * len(graph)
+
+        color = [0] * len(graph)
 
         for i in range(len(graph)):
-            if color[i] != -1:
+            if color[i]:
                 continue
 
-            color[i] = 0
-            q = [i]
+            color[i] = 1
+            q = deque([i])
 
             while q:
-                node = q.pop(0)
+                node = q.popleft()
 
                 for nei in graph[node]:
-                    if color[nei] == -1:
-                        color[nei] = 1 - color[node]
+                    if color[nei] == 0:
+                        color[nei] = -color[node]
                         q.append(nei)
                     elif color[nei] == color[node]:
                         return False
